@@ -13,6 +13,6 @@ Promise.resolve().then(() => {
 
 process.nextTick(() => {
     console.log('process.nextTick');
-});
+}); 
 
 console.log('Script end');
