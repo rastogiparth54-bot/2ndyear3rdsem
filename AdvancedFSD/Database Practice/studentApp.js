@@ -1,14 +1,28 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 
 const app = express();
 
 app.use(express.json());
 
+// Display Student Form
+app.get('/studentsform', (req, res) => {
+    res.sendFile(path.join(__dirname, 'form.html'));
+});
+
 // MongoDB Connection
 mongoose.connect('mongodb://localhost:27017/studentDB')
-    .then(() => console.log('MongoDB connected successfully'))
-    .catch((err) => console.log('MongoDB error:', err.message));
+    .then(() => {
+        console.log('MongoDB connected successfully');
+
+        app.listen(5000, () => {
+            console.log('Server running on http://localhost:5000');
+        });
+    })
+    .catch((err) => {
+        console.log('MongoDB error:', err.message);
+    });
 
 // Student Schema
 const studentSchema = new mongoose.Schema({
@@ -113,9 +127,4 @@ app.delete('/students/:id', async (req, res) => {
     } catch (err) {
         res.status(500).json({ message: err.message });
     }
-});
-
-// Start Server
-app.listen(5000, () => {
-    console.log('Server running on http://localhost:5000');
 });
