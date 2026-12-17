@@ -1,6 +1,20 @@
 {
   "dependencies": {
     "express": "^5.3.0",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.11.0",
     "mongoose": "^9.13.2"
-  }
+  },
+  "name": "advancedfsd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "connected.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
 }
